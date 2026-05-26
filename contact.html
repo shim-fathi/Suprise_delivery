@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact WebBuilder Surprise Delivery — Reach out to us for luxury surprise experiences in Sri Lanka." />
+  <meta name="keywords" content="contact, surprise delivery Sri Lanka, WebBuilder, call, whatsapp" />
+  <title>Contact Us | WebBuilder Surprise Delivery</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    /* ===== CONTACT PAGE SPECIFIC STYLES ===== */
+
+    /* --- Hero Banner --- */
+    .page-hero {
+      position: relative;
+      height: 60vh;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.05);
+      transition: transform 6s ease;
+    }
+    .page-hero:hover .page-hero-bg { transform: scale(1); }
+    .page-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(3,3,3,0.85) 0%,
+        rgba(139,0,0,0.25) 50%,
+        rgba(3,3,3,0.9) 100%
+      );
+    }
+    .page-hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 30px,
+        rgba(255,30,30,0.03) 30px,
+        rgba(255,30,30,0.03) 31px
+      );
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 5%;
+    }
+    .page-hero-content .section-eyebrow {
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .page-hero-content h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .page-hero-content h1 em {
+      font-style: italic;
+      color: var(--red);
+    }
+    .page-hero-content p {
+      font-family: var(--font-elegant);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto;
+      font-style: italic;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .breadcrumb a { color: var(--gray); transition: color 0.3s; }
+    .breadcrumb a:hover { color: var(--red); }
+    .breadcrumb span { color: var(--red); }
+
+    /* --- Contact Layout --- */
+    .contact-section {
+      padding: 6rem 5%;
+      background: var(--black-deep);
+    }
+    .contact-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    /* --- Left: Info Panels --- */
+    .contact-info-side .section-eyebrow { margin-bottom: 0.8rem; }
+    .contact-info-side .section-title { margin-bottom: 1rem; }
+    .contact-info-side .red-divider { margin-bottom: 1.5rem; }
+    .contact-info-side .section-desc {
+      font-family: var(--font-elegant);
+      color: var(--gray);
+      font-size: 1.05rem;
+      line-height: 1.9;
+      font-style: italic;
+      margin-bottom: 3rem;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .contact-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s var(--transition);
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    }
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,30,30,0.05), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .contact-card:hover {
+      border-color: var(--red);
+      transform: translateX(8px);
+      box-shadow: -4px 0 30px rgba(255,30,30,0.2), 0 8px 40px rgba(0,0,0,0.4);
+    }
+    .contact-card:hover::before { opacity: 1; }
+    .contact-card-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-card-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      box-shadow: 0 0 20px var(--red-glow);
+    }
+    .contact-card-text { flex: 1; }
+    .contact-card-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .contact-card-value {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .contact-card-value a {
+      color: var(--white);
+      transition: color 0.3s;
+    }
+    .contact-card-value a:hover { color: var(--red); }
+    .contact-card-note {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: var(--gray);
+    }
+
+    /* Decorative glow accent bar on left of card */
+    .contact-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      height: 60%;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--red), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .contact-card:hover::after { opacity: 1; }
+
+    /* --- Right: Visual / Map / Hours --- */
+    .contact-visual-side {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .contact-img-showcase {
+      position: relative;
+      height: 320px;
+      overflow: hidden;
+    }
+    .contact-img-main {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.6s var(--transition);
+    }
+    .contact-img-showcase:hover .contact-img-main { transform: scale(1.05); }
+    .contact-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(3,3,3,0.8) 0%, transparent 60%);
+    }
+    .contact-img-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      padding: 0.6rem 1.4rem;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      font-family: var(--font-impact);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      color: var(--white);
+    }
+
+    .hours-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hours-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+    }
+    .hours-card-title {
+      font-family: var(--font-impact);
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .hours-card-title span { color: var(--red); }
+    .hours-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .hours-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .hours-day {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+    }
+    .hours-time {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: var(--white);
+      font-weight: 600;
+    }
+    .hours-badge {
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      font-size: 0.65rem;
+      font-family: var(--font-body);
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.6rem;
+      color: var(--white);
+      border-radius: 2px;
+    }
+
+    /* --- Social Row --- */
+    .contact-social-section {
+      padding: 4rem 5%;
+      background: var(--black);
+      border-top: 1px solid var(--glass-border);
+    }
+    .contact-social-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 3rem;
+    }
+    .contact-social-text .section-eyebrow { margin-bottom: 0.6rem; }
+    .contact-social-text h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .contact-social-text h3 em { font-style: italic; color: var(--red); }
+    .contact-social-text p {
+      font-family: var(--font-elegant);
+      color: var(--gray);
+      font-style: italic;
+    }
+    .social-links-row {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-link-card {
+      width: 56px;
+      height: 56px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-family: var(--font-impact);
+      letter-spacing: 0.1em;
+      color: var(--gray);
+      transition: all 0.3s var(--transition);
+      cursor: pointer;
+    }
+    .social-link-card:hover {
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      border-color: var(--red);
+      color: var(--white);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px var(--red-glow);
+    }
+
+    /* --- Gallery Strip (Pinterest-style) --- */
+    .contact-gallery-strip {
+      padding: 4rem 5%;
+      background: var(--black-deep);
+    }
+    .gallery-strip-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .gallery-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .gallery-strip-item {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-strip-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--transition);
+    }
+    .gallery-strip-item:hover img { transform: scale(1.08); }
+    .gallery-strip-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(139,0,0,0.6) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 1rem;
+    }
+    .gallery-strip-item:hover .gallery-strip-overlay { opacity: 1; }
+    .gallery-strip-overlay span {
+      color: var(--white);
+      font-family: var(--font-impact);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-social-inner { grid-template-columns: 1fr; text-align: center; }
+      .social-links-row { justify-content: center; }
+      .gallery-strip-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .contact-section { padding: 4rem 5%; }
+      .gallery-strip-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+
+
+<!-- ======= CURSOR ======= -->
+<div class="mouse-glow"></div>
+
+<!-- ======= NAVBAR ======= -->
+<nav>
+  <a href="index.html" class="nav-logo"><div class="logo-svg-wrap"><img src="logo.svg" alt="WebBuilder Surprise Delivery Logo" height="44"/></div></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="tel:0741561234" class="btn-primary"><span>📞 Call Now</span></a>
+    <a href="https://wa.me/94741561234" class="btn-whatsapp" target="_blank"><span>💬 WhatsApp</span></a>
+  </div>
+  <button class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ======= MOBILE MENU ======= -->
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+  <div class="mobile-cta">
+    <a href="tel:0741561234" class="btn-primary btn-large"><span>📞 Call Now</span></a>
+    <a href="https://wa.me/94741561234" class="btn-whatsapp btn-large" target="_blank"><span>💬 WhatsApp</span></a>
+  </div>
+</div>
+
+<!-- ======= PAGE HERO ======= -->
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1549465220-1a8b9238cd48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-content">
+    <div class="section-eyebrow reveal" style="justify-content:center;">Get In Touch</div>
+    <h1 class="reveal delay-1">Let's Craft Your<br><em>Perfect Surprise</em></h1>
+    <p class="reveal delay-2">Reach out to us and we'll create an unforgettable moment just for you.</p>
+    <div class="breadcrumb reveal delay-3">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span>Contact</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CONTACT SECTION ======= -->
+<section class="contact-section">
+  <div class="contact-layout">
+
+    <!-- LEFT: Contact Info Cards -->
+    <div class="contact-info-side">
+      <div class="section-eyebrow reveal">Reach Us Anytime</div>
+      <h2 class="section-title reveal delay-1">We're Always <em>Here for You</em></h2>
+      <div class="red-divider reveal delay-2"></div>
+      <p class="section-desc reveal delay-3">
+        Whether it's a grand midnight proposal or a sweet birthday surprise — our team is ready around the clock to bring your vision to life. Just call or message us.
+      </p>
+
+      <div class="contact-cards">
+
+        <!-- Phone -->
+        <div class="contact-card reveal delay-1">
+          <div class="contact-card-inner">
+            <div class="contact-card-icon">📞</div>
+            <div class="contact-card-text">
+              <div class="contact-card-label">Call Us</div>
+              <div class="contact-card-value">
+                <a href="tel:0741561234">0741 561 234</a>
+              </div>
+              <div class="contact-card-note">Available 24 hours · 7 days a week</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-card reveal delay-2">
+          <div class="contact-card-inner">
+            <div class="contact-card-icon">✉️</div>
+            <div class="contact-card-text">
+              <div class="contact-card-label">Email Us</div>
+              <div class="contact-card-value">
+                <a href="mailto:info@webbuilders.lk">info@webbuilders.lk</a>
+              </div>
+              <div class="contact-card-note">We respond within 2–4 hours</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="contact-card reveal delay-3">
+          <div class="contact-card-inner">
+            <div class="contact-card-icon">💬</div>
+            <div class="contact-card-text">
+              <div class="contact-card-label">WhatsApp</div>
+              <div class="contact-card-value">
+                <a href="https://wa.me/94741561234" target="_blank">+94 741 561 234</a>
+              </div>
+              <div class="contact-card-note">Fastest way to plan your surprise</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="contact-card reveal delay-4">
+          <div class="contact-card-inner">
+            <div class="contact-card-icon">📍</div>
+            <div class="contact-card-text">
+              <div class="contact-card-label">We Deliver Across</div>
+              <div class="contact-card-value">Sri Lanka</div>
+              <div class="contact-card-note">Colombo · Gampaha · Kandy & beyond</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT: Visual + Hours -->
+    <div class="contact-visual-side">
+
+      <div class="contact-img-showcase reveal-right">
+        <div class="contact-img-main" style="background-image: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80');"></div>
+        <div class="contact-img-overlay"></div>
+        <div class="contact-img-badge">Luxury Surprises · Sri Lanka</div>
+      </div>
+
+      <div class="hours-card reveal delay-2">
+        <div class="hours-card-title">⏰ <span>AVAILABILITY</span></div>
+        <div class="hours-list">
+          <div class="hours-row">
+            <span class="hours-day">Monday – Friday</span>
+            <span class="hours-time">8:00 AM – 11:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Saturday</span>
+            <span class="hours-time">8:00 AM – 11:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Sunday</span>
+            <span class="hours-time">9:00 AM – 10:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Midnight Surprises</span>
+            <span class="hours-badge">Available Anytime</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Special Occasions</span>
+            <span class="hours-badge">24 / 7</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======= GALLERY STRIP ======= -->
+<section class="contact-gallery-strip">
+  <div class="gallery-strip-title">
+    <div class="section-eyebrow reveal" style="justify-content:center;">Our Work</div>
+    <h3 class="section-title reveal delay-1" style="text-align:center;">Moments We've <em>Created</em></h3>
+    <div class="red-divider reveal delay-2" style="margin:0 auto;"></div>
+  </div>
+  <div class="gallery-strip-grid">
+    <div class="gallery-strip-item reveal delay-1">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Birthday balloon surprise setup" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-strip-overlay"><span>Birthday Setup</span></div>
+    </div>
+    <div class="gallery-strip-item reveal delay-2">
+      <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Romantic rose petal decoration" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-strip-overlay"><span>Romantic Deco</span></div>
+    </div>
+    <div class="gallery-strip-item reveal delay-3">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Luxury flower bouquet delivery" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-strip-overlay"><span>Flower Delivery</span></div>
+    </div>
+    <div class="gallery-strip-item reveal delay-4">
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Custom birthday cake surprise" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-strip-overlay"><span>Cake Surprise</span></div>
+    </div>
+    <div class="gallery-strip-item reveal delay-1">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Midnight candle proposal setup" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-strip-overlay"><span>Midnight Magic</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SOCIAL CONNECT ======= -->
+<section class="contact-social-section">
+  <div class="contact-social-inner">
+    <div class="contact-social-text">
+      <div class="section-eyebrow reveal">Follow Us</div>
+      <h3 class="reveal delay-1">Stay Inspired on <em>Social Media</em></h3>
+      <p class="reveal delay-2">Discover our latest surprise setups and get inspired for your next special moment.</p>
+    </div>
+    <div class="social-links-row reveal delay-3">
+      <a href="#" class="social-link-card" aria-label="Facebook">FB</a>
+      <a href="#" class="social-link-card" aria-label="Instagram">IG</a>
+      <a href="#" class="social-link-card" aria-label="TikTok">TT</a>
+      <a href="https://wa.me/94741561234" class="social-link-card" target="_blank" aria-label="WhatsApp">WA</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CTA ======= -->
+<section class="cta-section" style="padding: 0;">
+  <div class="cta-bg" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-content">
+    <div class="section-eyebrow reveal" style="justify-content: center;">Ready to Plan?</div>
+    <h2 class="reveal delay-1">Let's Make Someone <em style="color:var(--red)">Feel Special</em><br>Right Now</h2>
+    <p class="reveal delay-2">Call us or send a WhatsApp message — we'll get your surprise planned within minutes.</p>
+    <div class="cta-btns reveal delay-3">
+      <a href="tel:0741561234" class="btn-primary btn-large pulse"><span>📞 0741 561 234</span></a>
+      <a href="https://wa.me/94741561234" class="btn-whatsapp btn-large" target="_blank"><span>💬 Chat on WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo"><div class="logo-svg-wrap"><img src="logo.svg" alt="WebBuilder Surprise Delivery Logo" height="44"/></div></div>
+      <p>Delivering luxury surprise experiences crafted with love and elegance. Making every special moment unforgettable across Sri Lanka.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon" aria-label="Facebook">f</a>
+        <a href="#" class="social-icon" aria-label="Instagram">ig</a>
+        <a href="#" class="social-icon" aria-label="TikTok">tt</a>
+        <a href="https://wa.me/94741561234" class="social-icon" target="_blank" aria-label="WhatsApp">wa</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Birthday Surprise</a></li>
+        <li><a href="services.html">Midnight Surprise</a></li>
+        <li><a href="services.html">Flower Delivery</a></li>
+        <li><a href="services.html">Cake Surprise</a></li>
+        <li><a href="services.html">Proposal Setup</a></li>
+        <li><a href="services.html">Anniversary Deco</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text"><a href="tel:0741561234">0741 561 234</a></div>
+      </div>
+      <div class="footer-contact-item">
+        <div class="contact-icon">✉</div>
+        <div class="contact-text"><a href="mailto:info@webbuilders.lk">info@webbuilders.lk</a></div>
+      </div>
+      <div class="footer-contact-item">
+        <div class="contact-icon">💬</div>
+        <div class="contact-text"><a href="https://wa.me/94741561234" target="_blank">WhatsApp Us</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="glow-line" style="margin-bottom: 2rem;"></div>
+  <div class="footer-bottom">
+    <span>© 2025 WebBuilder Surprise Delivery. All rights reserved.</span>
+    <span>Crafted with ❤️ by <a href="#">WebBuilder</a></span>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

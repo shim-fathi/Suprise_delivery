@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gallery — Beautiful surprise delivery moments captured. Browse our luxury event photography." />
+  <title>Gallery | WebBuilder Surprise Delivery</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <style>
+    /* Gallery filter buttons */
+    .gallery-filters {
+      display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .filter-btn {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: var(--gray);
+      padding: 0.5rem 1.4rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+      transition: all 0.3s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--red); border-color: var(--red); color: var(--white);
+      box-shadow: 0 4px 20px rgba(255,30,30,0.4);
+    }
+    /* Full masonry gallery */
+    .full-gallery {
+      columns: 4; column-gap: 1.2rem;
+    }
+    @media (max-width: 1100px) { .full-gallery { columns: 3; } }
+    @media (max-width: 768px) { .full-gallery { columns: 2; } }
+    @media (max-width: 480px) { .full-gallery { columns: 1; } }
+    .full-gallery .gallery-item { margin-bottom: 1.2rem; }
+    .gallery-count {
+      text-align: center; margin-bottom: 2rem;
+      font-size: 0.75rem; letter-spacing: 0.2em;
+      color: var(--gray); text-transform: uppercase;
+    }
+    .gallery-count span { color: var(--red); }
+  </style>
+</head>
+<body>
+
+
+
+<div class="mouse-glow"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo"><div class="logo-svg-wrap"><img src="logo.svg" alt="WebBuilder Surprise Delivery Logo" height="44"/></div></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="tel:0741561234" class="btn-primary"><span>📞 Call Now</span></a>
+    <a href="https://wa.me/94741561234" class="btn-whatsapp" target="_blank"><span>💬 WhatsApp</span></a>
+  </div>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+  <div class="mobile-cta">
+    <a href="tel:0741561234" class="btn-primary btn-large"><span>📞 Call Now</span></a>
+    <a href="https://wa.me/94741561234" class="btn-whatsapp btn-large" target="_blank"><span>💬 WhatsApp</span></a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="hero-badge">Visual Stories</div>
+    <h1>Our <em style="color:var(--red)">Masterpieces</em></h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span>/</span><span>Gallery</span>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section style="background:var(--black-deep);">
+  <div class="section-header centered">
+    <div class="section-eyebrow reveal">Portfolio</div>
+    <h2 class="section-title reveal delay-1">Moments We've <em>Created</em></h2>
+    <div class="red-divider reveal delay-2"></div>
+    <p class="section-desc reveal delay-3">Every image tells an emotional story of love, joy, and unforgettable surprise. Browse our luxury event photography.</p>
+  </div>
+
+  <div class="gallery-filters reveal">
+    <button class="filter-btn active">All</button>
+    <button class="filter-btn">Birthday</button>
+    <button class="filter-btn">Proposals</button>
+    <button class="filter-btn">Flowers</button>
+    <button class="filter-btn">Midnight</button>
+    <button class="filter-btn">Cakes</button>
+  </div>
+
+  <p class="gallery-count reveal">Showing <span>20</span> Memorable Moments</p>
+
+  <div class="full-gallery">
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Birthday surprise balloons" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-1">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Romantic rose setup" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-2">
+      <img src="https://images.unsplash.com/photo-1487530811015-780eaffe0f4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Luxury flower bouquet" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-3">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Birthday cake surprise" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1464349153316-73b5e6b20eda?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Balloon arch decoration" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-1">
+      <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cake celebration moment" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-2">
+      <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gift box luxury delivery" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-3">
+      <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Romantic couple moment" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Luxury hotel room setup" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-1">
+      <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Colorful balloon decoration" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-2">
+      <img src="https://images.unsplash.com/photo-1596436100818-e6d7f4c79b0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Wedding proposal setup" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-3">
+      <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Red rose arrangement" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Candle lit romantic dinner" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-1">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Birthday girl surprise" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-2">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Couple anniversary celebration" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-3">
+      <img src="https://images.unsplash.com/photo-1487530811015-780eaffe0f4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Elegant flower centerpiece" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Wedding decoration setup" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-1">
+      <img src="https://images.unsplash.com/photo-1464349153316-73b5e6b20eda?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Luxury gift delivery" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-2">
+      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Midnight surprise candles" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item reveal delay-3">
+      <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Celebration confetti moment" loading="lazy" onerror="this.parentElement.style.background='#111';this.style.display='none'" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" style="padding:0;">
+  <div class="cta-bg" style="background-image: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1920&q=80&auto=format&fit=crop');"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-content">
+    <h2 class="reveal">Want Your Moment<br>in Our <em style="color:var(--red)">Gallery?</em></h2>
+    <p class="reveal delay-1">Book your luxury surprise today and let us craft a masterpiece for your special occasion.</p>
+    <div class="cta-btns reveal delay-2">
+      <a href="tel:0741561234" class="btn-primary btn-large pulse"><span>📞 Call Now</span></a>
+      <a href="https://wa.me/94741561234" class="btn-whatsapp btn-large" target="_blank"><span>💬 WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo"><div class="logo-svg-wrap"><img src="logo.svg" alt="WebBuilder Surprise Delivery Logo" height="44"/></div></div>
+      <p>Delivering luxury surprise experiences crafted with love and elegance across Sri Lanka.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon">f</a>
+        <a href="#" class="social-icon">ig</a>
+        <a href="#" class="social-icon">tt</a>
+        <a href="https://wa.me/94741561234" class="social-icon" target="_blank">wa</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Birthday Surprise</a></li>
+        <li><a href="services.html">Midnight Surprise</a></li>
+        <li><a href="services.html">Flower Delivery</a></li>
+        <li><a href="services.html">Cake Surprise</a></li>
+        <li><a href="services.html">Proposal Setup</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text"><a href="tel:0741561234">0741 561 234</a></div>
+      </div>
+      <div class="footer-contact-item">
+        <div class="contact-icon">✉</div>
+        <div class="contact-text"><a href="mailto:info@webbuilders.lk">info@webbuilders.lk</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="glow-line" style="margin-bottom:2rem;"></div>
+  <div class="footer-bottom">
+    <span>© 2025 WebBuilder Surprise Delivery. All rights reserved.</span>
+    <span>Crafted with ❤️ by <a href="#">WebBuilder</a></span>
+  </div>
+</footer>
+
+<div id="lightbox">
+  <button class="lightbox-close">✕</button>
+  <img src="" alt="Gallery" />
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  // Gallery filter functionality
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
